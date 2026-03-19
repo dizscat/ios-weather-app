@@ -1,0 +1,440 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		178D33502F6B835C005CCEA2 /* Lapar_iOSApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 178D334F2F6B835C005CCEA2 /* Lapar_iOSApp.swift */; };
+		178D33522F6B835C005CCEA2 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 178D33512F6B835C005CCEA2 /* ContentView.swift */; };
+		178D33542F6B8369005CCEA2 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 178D33532F6B8369005CCEA2 /* Assets.xcassets */; };
+		178D33572F6B8369005CCEA2 /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 178D33562F6B8369005CCEA2 /* Preview Assets.xcassets */; };
+		8A1B10012F6C100100000001 /* WeatherModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A1B10002F6C100100000001 /* WeatherModels.swift */; };
+		8A1B10032F6C100100000001 /* WeatherAPIService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A1B10022F6C100100000001 /* WeatherAPIService.swift */; };
+		8A1B10052F6C100100000001 /* LocationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A1B10042F6C100100000001 /* LocationManager.swift */; };
+		8A1B10072F6C100100000001 /* WeatherCache.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A1B10062F6C100100000001 /* WeatherCache.swift */; };
+		8A1B10092F6C100100000001 /* WeatherAPIKeyProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A1B10082F6C100100000001 /* WeatherAPIKeyProvider.swift */; };
+		8A1B100B2F6C100100000001 /* WeatherError.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A1B100A2F6C100100000001 /* WeatherError.swift */; };
+		8A1B100D2F6C100100000001 /* WeatherFormatting.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A1B100C2F6C100100000001 /* WeatherFormatting.swift */; };
+		8A1B100F2F6C100100000001 /* WeatherTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A1B100E2F6C100100000001 /* WeatherTheme.swift */; };
+		8A1B10112F6C100100000001 /* WeatherViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A1B10102F6C100100000001 /* WeatherViewModel.swift */; };
+		8A1B10132F6C100100000001 /* SearchBarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A1B10122F6C100100000001 /* SearchBarView.swift */; };
+		8A1B10152F6C100100000001 /* WeatherHeaderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A1B10142F6C100100000001 /* WeatherHeaderView.swift */; };
+		8A1B10172F6C100100000001 /* ForecastSectionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A1B10162F6C100100000001 /* ForecastSectionView.swift */; };
+		8A1B10192F6C100100000001 /* WeatherDashboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A1B10182F6C100100000001 /* WeatherDashboardView.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		178D334C2F6B835C005CCEA2 /* Lapar-iOS.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Lapar-iOS.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		178D334F2F6B835C005CCEA2 /* Lapar_iOSApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Lapar_iOSApp.swift; sourceTree = "<group>"; };
+		178D33512F6B835C005CCEA2 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		178D33532F6B8369005CCEA2 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		178D33562F6B8369005CCEA2 /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
+		8A1B10002F6C100100000001 /* WeatherModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeatherModels.swift; sourceTree = "<group>"; };
+		8A1B10022F6C100100000001 /* WeatherAPIService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeatherAPIService.swift; sourceTree = "<group>"; };
+		8A1B10042F6C100100000001 /* LocationManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationManager.swift; sourceTree = "<group>"; };
+		8A1B10062F6C100100000001 /* WeatherCache.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeatherCache.swift; sourceTree = "<group>"; };
+		8A1B10082F6C100100000001 /* WeatherAPIKeyProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeatherAPIKeyProvider.swift; sourceTree = "<group>"; };
+		8A1B100A2F6C100100000001 /* WeatherError.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeatherError.swift; sourceTree = "<group>"; };
+		8A1B100C2F6C100100000001 /* WeatherFormatting.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeatherFormatting.swift; sourceTree = "<group>"; };
+		8A1B100E2F6C100100000001 /* WeatherTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeatherTheme.swift; sourceTree = "<group>"; };
+		8A1B10102F6C100100000001 /* WeatherViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeatherViewModel.swift; sourceTree = "<group>"; };
+		8A1B10122F6C100100000001 /* SearchBarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchBarView.swift; sourceTree = "<group>"; };
+		8A1B10142F6C100100000001 /* WeatherHeaderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeatherHeaderView.swift; sourceTree = "<group>"; };
+		8A1B10162F6C100100000001 /* ForecastSectionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ForecastSectionView.swift; sourceTree = "<group>"; };
+		8A1B10182F6C100100000001 /* WeatherDashboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeatherDashboardView.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		178D33492F6B835C005CCEA2 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		178D33432F6B835C005CCEA2 = {
+			isa = PBXGroup;
+			children = (
+				178D334E2F6B835C005CCEA2 /* Lapar-iOS */,
+				178D334D2F6B835C005CCEA2 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		178D334D2F6B835C005CCEA2 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				178D334C2F6B835C005CCEA2 /* Lapar-iOS.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		178D334E2F6B835C005CCEA2 /* Lapar-iOS */ = {
+			isa = PBXGroup;
+			children = (
+				178D334F2F6B835C005CCEA2 /* Lapar_iOSApp.swift */,
+				8A1B101C2F6C100100000001 /* Models */,
+				8A1B101D2F6C100100000001 /* Views */,
+				8A1B101E2F6C100100000001 /* ViewModels */,
+				8A1B101F2F6C100100000001 /* Services */,
+				8A1B10202F6C100100000001 /* Utilities */,
+				178D33532F6B8369005CCEA2 /* Assets.xcassets */,
+				178D33552F6B8369005CCEA2 /* Preview Content */,
+			);
+			path = "Lapar-iOS";
+			sourceTree = "<group>";
+		};
+		8A1B101C2F6C100100000001 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				8A1B10002F6C100100000001 /* WeatherModels.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		8A1B101D2F6C100100000001 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				178D33512F6B835C005CCEA2 /* ContentView.swift */,
+				8A1B10122F6C100100000001 /* SearchBarView.swift */,
+				8A1B10142F6C100100000001 /* WeatherHeaderView.swift */,
+				8A1B10162F6C100100000001 /* ForecastSectionView.swift */,
+				8A1B10182F6C100100000001 /* WeatherDashboardView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		8A1B101E2F6C100100000001 /* ViewModels */ = {
+			isa = PBXGroup;
+			children = (
+				8A1B10102F6C100100000001 /* WeatherViewModel.swift */,
+			);
+			path = ViewModels;
+			sourceTree = "<group>";
+		};
+		8A1B101F2F6C100100000001 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				8A1B10022F6C100100000001 /* WeatherAPIService.swift */,
+				8A1B10042F6C100100000001 /* LocationManager.swift */,
+				8A1B10062F6C100100000001 /* WeatherCache.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		8A1B10202F6C100100000001 /* Utilities */ = {
+			isa = PBXGroup;
+			children = (
+				8A1B10082F6C100100000001 /* WeatherAPIKeyProvider.swift */,
+				8A1B100A2F6C100100000001 /* WeatherError.swift */,
+				8A1B100C2F6C100100000001 /* WeatherFormatting.swift */,
+				8A1B100E2F6C100100000001 /* WeatherTheme.swift */,
+			);
+			path = Utilities;
+			sourceTree = "<group>";
+		};
+		178D33552F6B8369005CCEA2 /* Preview Content */ = {
+			isa = PBXGroup;
+			children = (
+				178D33562F6B8369005CCEA2 /* Preview Assets.xcassets */,
+			);
+			path = "Preview Content";
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		178D334B2F6B835C005CCEA2 /* Lapar-iOS */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 178D335A2F6B8369005CCEA2 /* Build configuration list for PBXNativeTarget "Lapar-iOS" */;
+			buildPhases = (
+				178D33482F6B835C005CCEA2 /* Sources */,
+				178D33492F6B835C005CCEA2 /* Frameworks */,
+				178D334A2F6B835C005CCEA2 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = "Lapar-iOS";
+			productName = "Lapar-iOS";
+			productReference = 178D334C2F6B835C005CCEA2 /* Lapar-iOS.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		178D33442F6B835C005CCEA2 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1430;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					178D334B2F6B835C005CCEA2 = {
+						CreatedOnToolsVersion = 14.3.1;
+					};
+				};
+			};
+			buildConfigurationList = 178D33472F6B835C005CCEA2 /* Build configuration list for PBXProject "Lapar-iOS" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 178D33432F6B835C005CCEA2;
+			productRefGroup = 178D334D2F6B835C005CCEA2 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				178D334B2F6B835C005CCEA2 /* Lapar-iOS */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		178D334A2F6B835C005CCEA2 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				178D33572F6B8369005CCEA2 /* Preview Assets.xcassets in Resources */,
+				178D33542F6B8369005CCEA2 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		178D33482F6B835C005CCEA2 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				8A1B10192F6C100100000001 /* WeatherDashboardView.swift in Sources */,
+				8A1B10072F6C100100000001 /* WeatherCache.swift in Sources */,
+				8A1B10012F6C100100000001 /* WeatherModels.swift in Sources */,
+				8A1B10152F6C100100000001 /* WeatherHeaderView.swift in Sources */,
+				8A1B10052F6C100100000001 /* LocationManager.swift in Sources */,
+				8A1B10032F6C100100000001 /* WeatherAPIService.swift in Sources */,
+				8A1B100B2F6C100100000001 /* WeatherError.swift in Sources */,
+				8A1B100D2F6C100100000001 /* WeatherFormatting.swift in Sources */,
+				8A1B100F2F6C100100000001 /* WeatherTheme.swift in Sources */,
+				8A1B10172F6C100100000001 /* ForecastSectionView.swift in Sources */,
+				8A1B10112F6C100100000001 /* WeatherViewModel.swift in Sources */,
+				8A1B10132F6C100100000001 /* SearchBarView.swift in Sources */,
+				8A1B10092F6C100100000001 /* WeatherAPIKeyProvider.swift in Sources */,
+				178D33522F6B835C005CCEA2 /* ContentView.swift in Sources */,
+				178D33502F6B835C005CCEA2 /* Lapar_iOSApp.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		178D33582F6B8369005CCEA2 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.4;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		178D33592F6B8369005CCEA2 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.4;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		178D335B2F6B8369005CCEA2 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_ASSET_PATHS = "\"Lapar-iOS/Preview Content\"";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Your location is used to load current local weather and forecasts.";
+				INFOPLIST_KEY_OPENWEATHER_API_KEY = "$(OPENWEATHER_API_KEY)";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				OPENWEATHER_API_KEY = "";
+				PRODUCT_BUNDLE_IDENTIFIER = "cn.edu.njxzc.Lapar-iOS";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		178D335C2F6B8369005CCEA2 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_ASSET_PATHS = "\"Lapar-iOS/Preview Content\"";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Your location is used to load current local weather and forecasts.";
+				INFOPLIST_KEY_OPENWEATHER_API_KEY = "$(OPENWEATHER_API_KEY)";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				OPENWEATHER_API_KEY = "";
+				PRODUCT_BUNDLE_IDENTIFIER = "cn.edu.njxzc.Lapar-iOS";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		178D33472F6B835C005CCEA2 /* Build configuration list for PBXProject "Lapar-iOS" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				178D33582F6B8369005CCEA2 /* Debug */,
+				178D33592F6B8369005CCEA2 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		178D335A2F6B8369005CCEA2 /* Build configuration list for PBXNativeTarget "Lapar-iOS" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				178D335B2F6B8369005CCEA2 /* Debug */,
+				178D335C2F6B8369005CCEA2 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 178D33442F6B835C005CCEA2 /* Project object */;
+}
