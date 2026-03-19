@@ -13,5 +13,5 @@ struct Lapar_iOSApp: App {
         WindowGroup {
             ContentView()
         }
-    }
+    }``
 }
