@@ -14,8 +14,10 @@ final class WeatherViewModel: ObservableObject {
     private let weatherService: WeatherServicing
     private let cache: WeatherCache
     private let fallbackCity = "Cupertino"
+
     private var lastQuery: WeatherQuery?
     private var hasBootstrapped = false
+    private var currentTask: Task<Void, Never>?   // ✅ prevent race condition
 
     init(
         weatherService: WeatherServicing,
@@ -29,24 +31,26 @@ final class WeatherViewModel: ObservableObject {
         self.snapshot = cache.load()
 
         locationManager.onLocationUpdate = { [weak self] coordinates in
-            Task { @MainActor [weak self] in
+            Task { [weak self] in
                 await self?.fetchWeather(for: coordinates, source: .currentLocation)
             }
         }
 
         locationManager.onAuthorizationDenied = { [weak self] in
-            Task { @MainActor [weak self] in
+            Task { [weak self] in
                 await self?.handleLocationDenied()
             }
         }
 
         locationManager.onLocationError = { [weak self] message in
-            Task { @MainActor [weak self] in
+            Task { [weak self] in
                 self?.errorMessage = message
                 await self?.fetchFallbackIfNeeded()
             }
         }
     }
+
+    // MARK: - Lifecycle
 
     func bootstrap() async {
         guard !hasBootstrapped else { return }
@@ -66,8 +70,11 @@ final class WeatherViewModel: ObservableObject {
         }
     }
 
+    // MARK: - User Actions
+
     func searchWeather() async {
         let trimmed = searchText.trimmingCharacters(in: .whitespacesAndNewlines)
+
         guard !trimmed.isEmpty else {
             errorMessage = "Enter a city name to search."
             return
@@ -80,10 +87,13 @@ final class WeatherViewModel: ObservableObject {
         switch lastQuery {
         case .city(let city):
             await fetchWeather(for: city)
+
         case .coordinates(_, let isCurrentLocation) where isCurrentLocation:
             locationManager.requestLocation()
+
         case .coordinates(let coordinates, _):
             await fetchWeather(for: coordinates, source: .savedLocation)
+
         case .none:
             await bootstrap()
         }
@@ -97,11 +107,15 @@ final class WeatherViewModel: ObservableObject {
         locationManager.requestAccessIfNeeded()
     }
 
+    // MARK: - Fetching
+
     private func fetchWeather(for city: String) async {
         await performRequest {
             let snapshot = try await weatherService.fetchWeather(for: city)
+
             self.lastQuery = .city(city)
             self.searchText = snapshot.cityName
+
             self.handleSuccess(snapshot)
         }
     }
@@ -109,61 +123,83 @@ final class WeatherViewModel: ObservableObject {
     private func fetchWeather(for coordinates: Coordinates, source: CoordinateSource) async {
         await performRequest {
             let snapshot = try await weatherService.fetchWeather(for: coordinates)
-            self.lastQuery = .coordinates(coordinates, isCurrentLocation: source == .currentLocation)
+
+            self.lastQuery = .coordinates(
+                coordinates,
+                isCurrentLocation: source == .currentLocation
+            )
+
             self.handleSuccess(snapshot)
         }
     }
+
+    // MARK: - Handlers
 
     private func handleSuccess(_ snapshot: WeatherSnapshot) {
         withAnimation(.easeInOut(duration: 0.35)) {
             self.snapshot = snapshot
         }
+
         self.errorMessage = nil
         self.cache.save(snapshot)
     }
 
     private func handleLocationDenied() async {
-        errorMessage = "Location access is off, so showing a fallback city instead."
+        errorMessage = "Location access is off, showing fallback city."
         await fetchFallbackIfNeeded()
     }
 
     private func fetchFallbackIfNeeded() async {
-        if snapshot == nil || (lastQuery?.isUserSelected ?? false) == false {
-            await fetchWeather(for: fallbackCity)
-        }
+        // ✅ Only fallback if NO user-selected data
+        guard snapshot == nil else { return }
+        await fetchWeather(for: fallbackCity)
     }
+
+    // MARK: - Request Wrapper (FIXED)
 
     private func performRequest(_ operation: @escaping () async throws -> Void) async {
-        isLoading = true
-        defer { isLoading = false }
+        // ✅ Cancel previous request
+        currentTask?.cancel()
 
-        do {
-            try await operation()
-        } catch {
-            errorMessage = weatherMessage(for: error)
+        currentTask = Task {
+            self.isLoading = true
+            defer { self.isLoading = false }
+
+            do {
+                try await operation()
+            } catch is CancellationError {
+                // Ignore cancelled request
+            } catch {
+                self.errorMessage = self.weatherMessage(for: error)
+            }
         }
+
+        await currentTask?.value
     }
+
+    // MARK: - Error Mapping
 
     private func weatherMessage(for error: Error) -> String {
-        if let weatherError = error as? WeatherError, let description = weatherError.errorDescription {
+        if let weatherError = error as? WeatherError,
+           let description = weatherError.errorDescription {
             return description
         }
-        return error.localizedDescription
+
+        let nsError = error as NSError
+
+        if nsError.code == NSURLErrorNotConnectedToInternet {
+            return "No internet connection."
+        }
+
+        return "Something went wrong. Please try again."
     }
 }
+
+// MARK: - Supporting Types
 
 private enum WeatherQuery {
     case city(String)
     case coordinates(Coordinates, isCurrentLocation: Bool)
-
-    var isUserSelected: Bool {
-        switch self {
-        case .city:
-            return true
-        case .coordinates:
-            return false
-        }
-    }
 }
 
 private enum CoordinateSource {
